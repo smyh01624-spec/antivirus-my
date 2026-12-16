@@ -26,9 +26,9 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: gradle :app:assembleRelease
+        run: gradle :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: my-antivirus-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: app/build/outputs/apk/debug/*.apk
