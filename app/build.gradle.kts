@@ -4,10 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 android {
-    namespace = "ir.my-antivirus"
+    namespace = "ir.myantivirus"
     compileSdk = 35
     defaultConfig {
-        applicationId = "ir.my-antivirus"
+        applicationId = "ir.myantivirus"
         minSdk = 23
         targetSdk = 35
         versionCode = 1
