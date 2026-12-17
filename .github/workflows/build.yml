@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'my-antivirus.zip'
+      - '.github/workflows/build.yml'
 
 jobs:
   build:
@@ -15,6 +16,12 @@ jobs:
 
       - name: Extract project
         run: unzip -o my-antivirus.zip -d .
+
+      - name: Diagnose
+        run: |
+          grep -n "namespace\|applicationId" app/build.gradle.kts
+          grep -rh "^package" app/src | sort -u
+          cat app/src/main/AndroidManifest.xml
 
       - uses: actions/setup-java@v4
         with:
