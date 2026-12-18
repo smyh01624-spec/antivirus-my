@@ -17,11 +17,9 @@ jobs:
       - name: Extract project
         run: unzip -o my-antivirus.zip -d .
 
-      - name: Diagnose
+      - name: Set app name
         run: |
-          grep -n "namespace\|applicationId" app/build.gradle.kts
-          grep -rh "^package" app/src | sort -u
-          cat app/src/main/AndroidManifest.xml
+          sed -i 's|<string name="app_name">[^<]*</string>|<string name="app_name">آنتی ویروس</string>|' my-antivirus/app/src/main/res/values/strings.xml
 
       - uses: actions/setup-java@v4
         with:
@@ -33,9 +31,10 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
+        working-directory: my-antivirus
         run: gradle :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: my-antivirus-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: my-antivirus/app/build/outputs/apk/debug/app-debug.apk
